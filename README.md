@@ -30,7 +30,7 @@ Requirements: Node.js 20.19 or newer and npm.
 ```bash
 git clone https://github.com/your-username/nexora-ui.git
 cd nexora-ui
-npm install
+npm ci
 cp .env.example .env
 npm run dev
 ```
@@ -45,7 +45,7 @@ All variables are optional for the demo:
 VITE_APP_TITLE="Nexora UI"
 VITE_APP_VERSION="1.0.0"
 VITE_REPOSITORY_URL="https://github.com/your-username/nexora-ui"
-VITE_API_BASE_URL=""
+
 ```
 
 Set `VITE_REPOSITORY_URL` after publishing. GitHub links stay hidden while it is empty, so the demo does not send visitors to a placeholder repository.
@@ -90,3 +90,13 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the development workflow. Please repo
 ## License
 
 [MIT](LICENSE) © Nexora UI contributors.
+
+## App identity
+
+`VITE_APP_TITLE` controls the visible app name and browser tab title. `VITE_APP_VERSION` appears in the public footer and defaults to the package.json version when omitted or blank. `VITE_REPOSITORY_URL` controls source links. These values are read in `src/lib/config.ts`.
+
+Restart the development server after editing `.env`; rebuild for production. Vite includes `VITE_` values in public browser assets, so use them only for public configuration. The demo has no API client; an API URL alone will not connect it to a backend.
+
+## Deployment
+
+Run `npm run build` and serve `dist/`. Configure your host to return `index.html` for application routes such as `/projects/1`, so direct links and refreshes work. GitHub Actions runs lint and a production build on pushes and pull requests.

@@ -1,4 +1,4 @@
-﻿import React, { useState } from "react"
+import React, { useState } from "react"
 import { Link } from "react-router-dom"
 import {
   TrendingUp,
@@ -70,7 +70,7 @@ export function DashboardOverview() {
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-foreground">Dashboard</h1>
           <p className="text-xs text-muted-foreground mt-1">
-            Real-time telemetry, revenue velocity, and deployment overview.
+            Revenue, activity, and project progress at a glance.
           </p>
         </div>
 

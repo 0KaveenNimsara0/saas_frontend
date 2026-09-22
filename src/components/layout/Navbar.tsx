@@ -1,4 +1,5 @@
-﻿import React, { useState } from "react"
+import { appConfig } from "../../lib/config"
+import React, { useState } from "react"
 import { Menu, Search, Command, ChevronRight } from "lucide-react"
 import { useLocation, Link } from "react-router-dom"
 import { ThemeToggle } from "../common/ThemeToggle"
@@ -42,7 +43,7 @@ export function Navbar({
 
           <nav className="hidden sm:flex items-center gap-1.5 text-xs text-muted-foreground">
             <Link to="/dashboard" className="hover:text-foreground font-medium transition-colors">
-              Nexora
+              {appConfig.title}
             </Link>
             {pathSegments.map((segment, index) => (
               <React.Fragment key={index}>

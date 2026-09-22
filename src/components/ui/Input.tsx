@@ -1,4 +1,4 @@
-﻿import * as React from "react"
+import * as React from "react"
 import { Eye, EyeOff, Search } from "lucide-react"
 import { cn } from "../../lib/utils"
 
@@ -40,7 +40,8 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
               type="button"
               onClick={() => setShowPassword(!showPassword)}
               className="absolute right-3 text-muted-foreground hover:text-foreground focus:outline-none"
-              tabIndex={-1}
+              aria-label={showPassword ? "Hide password" : "Show password"}
+              aria-pressed={showPassword}
             >
               {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
             </button>

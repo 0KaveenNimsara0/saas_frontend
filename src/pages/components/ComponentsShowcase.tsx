@@ -1,4 +1,5 @@
-﻿import React, { useState } from "react"
+import { appConfig } from "../../lib/config"
+import React, { useState } from "react"
 import {
   Layers,
   CheckCircle2,
@@ -37,7 +38,7 @@ import { Checkbox, Accordion } from "../../components/ui/MiscComponents"
 import { useToast } from "../../components/ui/Toast"
 
 export function ComponentsShowcase() {
-  const repositoryUrl = import.meta.env.VITE_REPOSITORY_URL as string | undefined
+  const repositoryUrl = appConfig.repositoryUrl
   const { toast } = useToast()
   const [activeCategory, setActiveCategory] = useState("all")
   const [searchQuery, setSearchQuery] = useState("")
@@ -65,7 +66,7 @@ export function ComponentsShowcase() {
   const triggerToast = (variant: "default" | "success" | "destructive") => {
     toast({
       title: `${variant.toUpperCase()} Toast Notification`,
-      description: "Dispatched from the Nexora UI component event bus.",
+      description: "Triggered by the example component.",
       variant,
     })
   }
@@ -88,19 +89,18 @@ export function ComponentsShowcase() {
   }
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="text-foreground">
       {/* Hero Header */}
-      <div className="border-b border-border bg-card/60 backdrop-blur-md">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+      <div className="border-b border-border">
+        <div className="pb-6">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="space-y-3 max-w-2xl">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">Component reference</p>
-              <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-foreground">
-                UI Component Catalog
+              <h1 className="text-2xl font-bold tracking-tight text-foreground">
+                Components
               </h1>
               <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-                Accessible, responsive, theme-tokenized React 19 primitives built with Tailwind CSS.
-                Designed for high-density SaaS dashboards, AI copilot interfaces, and enterprise tools.
+                Try the building blocks used in this dashboard. Filter by category, test their states, and copy an example into your screen.
               </p>
             </div>
 
@@ -110,6 +110,7 @@ export function ComponentsShowcase() {
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                 <input
                   type="text"
+                  aria-label="Filter components"
                   placeholder="Filter components (e.g. button, alert, switch)..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
@@ -162,7 +163,7 @@ export function ComponentsShowcase() {
       </div>
 
       {/* Main Grid Content */}
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 space-y-12">
+      <div className="py-6 space-y-10">
 
         {/* SECTION 1: BUTTONS & INTERACTIVE CONTROLS */}
         {shouldShow("actions", "button secondary outline ghost destructive loading icon") && (
@@ -493,7 +494,7 @@ export function ComponentsShowcase() {
                         id: "acc-1",
                         title: "How do I configure custom color palettes with Tailwind CSS v4?",
                         content:
-                          "All colors in Nexora UI reference HSL CSS variables inside src/index.css. Modifying --primary or --accent propagates across all buttons, active links, and focus rings automatically.",
+                          "Theme colors reference HSL CSS variables inside src/index.css. Modifying --primary or --accent propagates across all buttons, active links, and focus rings automatically.",
                       },
                       {
                         id: "acc-2",

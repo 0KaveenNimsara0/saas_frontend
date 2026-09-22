@@ -1,4 +1,5 @@
-﻿import React from "react"
+import { appConfig } from "../lib/config"
+import React from "react"
 import { Link } from "react-router-dom"
 import { AlertTriangle, Home, ArrowLeft } from "lucide-react"
 import { Button } from "../components/ui/Button"
@@ -11,7 +12,7 @@ export function NotFound() {
       </div>
       <h1 className="text-4xl font-extrabold tracking-tight">404 - Page Not Found</h1>
       <p className="text-xs sm:text-sm text-muted-foreground mt-2 max-w-md">
-        The route or resource you are looking for has been moved, renamed, or does not exist in the Nexora UI ecosystem.
+        The route or resource you are looking for has been moved, renamed, or does not exist in {appConfig.title}.
       </p>
       <div className="mt-6 flex items-center gap-3">
         <Link to="/dashboard">

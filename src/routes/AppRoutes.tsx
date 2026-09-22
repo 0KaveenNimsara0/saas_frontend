@@ -10,6 +10,7 @@ const lazyNamed = <T extends Record<string, React.ComponentType>>(loader: () => 
   })
 
 const LandingPage = lazyNamed(() => import("../pages/landing/LandingPage"), "LandingPage")
+const FeaturesPage = lazyNamed(() => import("../pages/features/FeaturesPage"), "FeaturesPage")
 const PricingPage = lazyNamed(() => import("../pages/pricing/PricingPage"), "PricingPage")
 const DashboardOverview = lazyNamed(() => import("../pages/dashboard/DashboardOverview"), "DashboardOverview")
 const AnalyticsPage = lazyNamed(() => import("../pages/analytics/AnalyticsPage"), "AnalyticsPage")
@@ -39,8 +40,8 @@ export function AppRoutes() {
       <Routes>
         <Route element={<PublicLayout />}>
           <Route path="/" element={<LandingPage />} />
+          <Route path="/features" element={<FeaturesPage />} />
           <Route path="/pricing" element={<PricingPage />} />
-          <Route path="/components" element={<ComponentsShowcase />} />
         </Route>
 
         <Route path="/login" element={<LoginPage />} />
@@ -48,6 +49,7 @@ export function AppRoutes() {
         <Route path="/forgot-password" element={<ForgotPasswordPage />} />
 
         <Route element={<DashboardLayout />}>
+          <Route path="/components" element={<ComponentsShowcase />} />
           <Route path="/dashboard" element={<DashboardOverview />} />
           <Route path="/analytics" element={<AnalyticsPage />} />
           <Route path="/projects" element={<ProjectsList />} />

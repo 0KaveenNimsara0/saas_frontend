@@ -1,191 +1,39 @@
-﻿import React, { useState } from "react"
-import { Check, Zap, HelpCircle, Shield, ArrowRight } from "lucide-react"
-import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "../../components/ui/Card"
-import { Button } from "../../components/ui/Button"
-import { Badge } from "../../components/ui/Badge"
-import { Accordion } from "../../components/ui/MiscComponents"
-import { mockPricingPlans } from "../../data/mockData"
+import { useState } from "react"
 import { Link } from "react-router-dom"
+import { ArrowRight, Check, Code2, Info } from "lucide-react"
+import { appConfig } from "../../lib/config"
+import { mockPricingPlans } from "../../data/mockData"
+import { Accordion } from "../../components/ui/MiscComponents"
+
+const comparison = [
+  ["Active projects", "3", "Unlimited", "Unlimited"],
+  ["Team seats", "1", "10", "Unlimited"],
+  ["Analytics history", "7 days", "90 days", "Custom"],
+  ["Custom branding", "—", "Included", "Included"],
+  ["Permissions", "Basic", "Role-based", "Custom policies"],
+  ["Support", "Community", "Priority email", "Dedicated"],
+]
 
 export function PricingPage() {
-  const [isAnnual, setIsAnnual] = useState(true)
-
-  const comparisonFeatures = [
-    { name: "Active Projects", free: "3", pro: "Unlimited", business: "Unlimited" },
-    { name: "Team Seats", free: "1 Seat", pro: "Up to 10 Seats", business: "Unlimited" },
-    { name: "AI Inference Tokens", free: "50,000 / mo", pro: "2,500,000 / mo", business: "Custom / Unlimited" },
-    { name: "Global Edge CDN", free: "Standard", pro: "Accelerated Edge", business: "Dedicated Global Edge" },
-    { name: "Telemetry & Logs Retention", free: "7 Days", pro: "90 Days", business: "Unlimited (SOC-2)" },
-    { name: "Custom Domain & Branding", free: "No", pro: "Yes", business: "Yes (Multi-tenant)" },
-    { name: "Role-Based Permissions (RBAC)", free: "Basic", pro: "Granular", business: "Custom Enterprise Policies" },
-    { name: "SAML / Okta Single Sign-On (SSO)", free: "No", pro: "No", business: "Included" },
-    { name: "Support Level", free: "Community", pro: "Priority Email & Slack", business: "24/7 Dedicated Architect" },
-  ]
-
-  const pricingFaqs = [
-    {
-      id: "faq-1",
-      title: "Can I self-host Nexora UI for commercial projects?",
-      content: "Yes! Nexora UI is completely open-source under the MIT license. You can clone the repository, customize the entire design system, and deploy it for your commercial clients or SaaS startups with zero licensing fees.",
-    },
-    {
-      id: "faq-2",
-      title: "How does the annual billing discount work?",
-      content: "When choosing annual billing, you receive an automatic ~20% discount on all paid tiers. You can switch between monthly and annual billing at any point from your Account Settings.",
-    },
-    {
-      id: "faq-3",
-      title: "What payment methods are supported?",
-      content: "All major credit cards (Visa, Mastercard, American Express), PayPal, and automated bank transfers via ACH / SEPA for Enterprise tier agreements.",
-    },
-    {
-      id: "faq-4",
-      title: "Can I upgrade or downgrade my tier at any time?",
-      content: "Yes, changes take effect immediately. Upgrades are prorated based on the remaining days of your billing cycle.",
-    },
+  const [annual, setAnnual] = useState(true)
+  const faqs = [
+    { id: "license", title: `Is ${appConfig.title} itself free?`, content: "Yes. The repository is MIT licensed. The plans on this page are example product content included to demonstrate a complete pricing flow." },
+    { id: "checkout", title: "Do the plan buttons charge anything?", content: "No. They open the demo registration flow. No checkout or payment provider is connected." },
+    { id: "reuse", title: "Can I reuse this layout in a commercial product?", content: "Yes. Replace the sample plans, claims and actions with your own product details, and retain the MIT license notice with the source." },
   ]
 
   return (
-    <div className="py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-16">
-      {/* Title & Tagline */}
-      <div className="text-center max-w-3xl mx-auto space-y-4">
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">Pricing page example</p>
-        <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-foreground">
-          A complete pricing layout, ready to customize
-        </h1>
-        <p className="text-sm sm:text-base text-muted-foreground">
-          These plans and checkout actions are sample content. Nexora UI itself is free under the MIT license.
-        </p>
+    <div>
+      <section className="border-b border-border"><div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20"><div className="grid gap-8 lg:grid-cols-[1fr_0.55fr]"><div><p className="font-mono text-xs text-primary">PRICING TEMPLATE / SAMPLE CONTENT</p><h1 className="mt-5 max-w-3xl text-4xl font-semibold tracking-[-0.035em] sm:text-6xl">A pricing page that explains the choice.</h1></div><div className="flex flex-col justify-end"><div className="flex gap-3 rounded-xl border border-primary/20 bg-primary/5 p-4 text-sm leading-6"><Info className="mt-0.5 h-4 w-4 shrink-0 text-primary" /><p><strong>This starter is free.</strong> The plans below demonstrate a SaaS pricing flow and do not represent a service sold by {appConfig.title}.</p></div></div></div></div></section>
 
-        {/* Monthly / Annual Toggle */}
-        <div className="pt-4 flex items-center justify-center gap-3">
-          <span className={`text-xs font-medium ${!isAnnual ? "text-foreground" : "text-muted-foreground"}`}>
-            Monthly
-          </span>
-          <button
-            type="button"
-            role="switch"
-            aria-checked={isAnnual}
-            onClick={() => setIsAnnual(!isAnnual)}
-            className="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-primary transition-colors focus-visible:outline-none"
-          >
-            <span
-              className={`pointer-events-none block h-5 w-5 rounded-full bg-white shadow-lg ring-0 transition-transform ${
-                isAnnual ? "translate-x-5" : "translate-x-0"
-              }`}
-            />
-          </button>
-          <span className={`text-xs font-medium flex items-center gap-1.5 ${isAnnual ? "text-foreground" : "text-muted-foreground"}`}>
-            Annual
-            <Badge variant="success" className="text-[10px] py-0 px-1.5 font-bold">
-              Save 20%
-            </Badge>
-          </span>
-        </div>
-      </div>
+      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+        <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end"><div><h2 className="text-2xl font-semibold">Example plans</h2><p className="mt-2 text-sm text-muted-foreground">Use the switch to test how billing intervals could behave.</p></div><div className="inline-flex self-start rounded-lg border border-border bg-muted/40 p-1" aria-label="Billing period">{[[false,"Monthly"],[true,"Annual · save 20%"]].map(([value,label]) => <button key={label as string} type="button" onClick={() => setAnnual(value as boolean)} className={`rounded-md px-3 py-2 text-xs font-medium transition-colors ${annual === value ? "bg-card text-foreground shadow-sm" : "text-muted-foreground"}`}>{label as string}</button>)}</div></div>
+        <div className="grid overflow-hidden rounded-2xl border border-border lg:grid-cols-3">{mockPricingPlans.map((plan,index) => { const price = annual ? plan.priceYearly : plan.priceMonthly; return <article key={plan.id} className={`relative flex flex-col p-6 sm:p-8 ${index < 2 ? "border-b border-border lg:border-b-0 lg:border-r" : ""} ${plan.highlighted ? "bg-primary/[0.045]" : "bg-card"}`}>{plan.highlighted && <span className="absolute right-5 top-5 rounded-full bg-primary px-2.5 py-1 text-[10px] font-medium text-primary-foreground">Example default</span>}<p className="text-sm font-medium">{plan.name}</p><p className="mt-2 min-h-10 text-xs leading-5 text-muted-foreground">{plan.tagline}</p><div className="mt-8 flex items-end gap-1"><span className="text-4xl font-semibold tracking-tight">${price}</span><span className="pb-1 text-xs text-muted-foreground">/ seat / mo</span></div><p className="mt-2 text-[11px] text-muted-foreground">{annual && price ? `$${price * 12} billed yearly` : price ? "Billed monthly" : "No card required"}</p><ul className="mt-8 flex-1 space-y-3 border-t border-border pt-6">{plan.features.slice(0,6).map((feature) => <li key={feature} className="flex gap-2.5 text-xs leading-5 text-muted-foreground"><Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" />{feature}</li>)}</ul><Link to="/register" className={`mt-8 inline-flex h-10 items-center justify-center gap-2 rounded-lg text-sm font-medium ${plan.highlighted ? "bg-primary text-primary-foreground" : "border border-border hover:bg-muted"}`}>{plan.ctaText} <ArrowRight className="h-3.5 w-3.5" /></Link></article>})}</div>
+      </section>
 
-      {/* Pricing Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
-        {mockPricingPlans.map((plan) => {
-          const price = isAnnual ? plan.priceYearly : plan.priceMonthly
-          return (
-            <Card
-              key={plan.id}
-              className={`flex flex-col justify-between relative rounded-2xl transition-all ${
-                plan.highlighted
-                  ? "border-primary shadow-xl ring-1 ring-primary/50 -translate-y-1"
-                  : "hover:border-border/80"
-              }`}
-            >
-              {plan.badge && (
-                <div className="absolute -top-3 left-1/2 -translate-x-1/2">
-                  <Badge variant="default" className="text-xs px-3 py-0.5 shadow-sm font-semibold">
-                    {plan.badge}
-                  </Badge>
-                </div>
-              )}
+      <section className="border-y border-border bg-muted/20"><div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8"><div className="mb-7"><p className="text-xs text-primary">AT A GLANCE</p><h2 className="mt-2 text-2xl font-semibold">Compare the sample tiers</h2></div><div className="overflow-x-auto rounded-xl border border-border bg-card"><table className="w-full min-w-[680px] text-left text-xs"><thead className="border-b border-border bg-muted/40"><tr><th className="p-4 font-medium text-muted-foreground">Capability</th>{mockPricingPlans.map((plan) => <th key={plan.id} className="p-4 font-medium">{plan.name}</th>)}</tr></thead><tbody className="divide-y divide-border">{comparison.map(([label,...values]) => <tr key={label}><th className="p-4 font-medium">{label}</th>{values.map((value,index) => <td key={`${label}-${index}`} className="p-4 text-muted-foreground">{value}</td>)}</tr>)}</tbody></table></div></div></section>
 
-              <CardHeader className="p-6">
-                <CardTitle className="text-xl font-bold">{plan.name}</CardTitle>
-                <CardDescription className="mt-1 text-xs">{plan.tagline}</CardDescription>
-
-                <div className="mt-6 flex items-baseline gap-1">
-                  <span className="text-4xl font-extrabold text-foreground">${price}</span>
-                  <span className="text-xs text-muted-foreground">/ seat / month</span>
-                </div>
-                {isAnnual && price > 0 && (
-                  <span className="text-[11px] text-muted-foreground">Billed annually (${price * 12}/yr)</span>
-                )}
-              </CardHeader>
-
-              <CardContent className="p-6 pt-0 flex-1 space-y-4">
-                <div className="border-t border-border/60 pt-4">
-                  <span className="text-xs font-semibold text-foreground uppercase tracking-wider">Features included:</span>
-                  <ul className="mt-3 space-y-2.5">
-                    {plan.features.map((feat, idx) => (
-                      <li key={idx} className="flex items-start gap-2.5 text-xs text-muted-foreground">
-                        <Check className="h-4 w-4 text-emerald-500 shrink-0 mt-0.5" />
-                        <span>{feat}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </CardContent>
-
-              <CardFooter className="p-6 pt-0 border-none">
-                <Link to="/register" className="w-full">
-                  <Button
-                    variant={plan.highlighted ? "primary" : "outline"}
-                    className="w-full justify-center"
-                  >
-                    {plan.ctaText}
-                  </Button>
-                </Link>
-              </CardFooter>
-            </Card>
-          )
-        })}
-      </div>
-
-      {/* Feature Comparison Table */}
-      <div className="space-y-6 pt-10">
-        <div className="text-center max-w-2xl mx-auto">
-          <h2 className="text-2xl font-bold text-foreground">Compare Plan Capabilities</h2>
-          <p className="text-xs text-muted-foreground mt-1">Detailed feature matrix across every tier.</p>
-        </div>
-
-        <div className="overflow-x-auto rounded-xl border border-border bg-card">
-          <table className="w-full text-xs text-left">
-            <thead className="bg-muted/40 border-b border-border">
-              <tr>
-                <th className="p-4 font-semibold text-muted-foreground">Platform Features</th>
-                <th className="p-4 font-semibold text-foreground">Starter</th>
-                <th className="p-4 font-semibold text-primary">Professional</th>
-                <th className="p-4 font-semibold text-foreground">Enterprise</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-border">
-              {comparisonFeatures.map((row, idx) => (
-                <tr key={idx} className="hover:bg-muted/30 transition-colors">
-                  <td className="p-4 font-medium text-foreground">{row.name}</td>
-                  <td className="p-4 text-muted-foreground">{row.free}</td>
-                  <td className="p-4 font-medium text-primary">{row.pro}</td>
-                  <td className="p-4 text-foreground font-semibold">{row.business}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      {/* Pricing FAQ Section */}
-      <div className="max-w-3xl mx-auto space-y-6 pt-10">
-        <div className="text-center">
-          <h3 className="text-xl font-bold text-foreground">Frequently Asked Questions</h3>
-          <p className="text-xs text-muted-foreground mt-1">Everything you need to know about licensing & billing.</p>
-        </div>
-        <Accordion items={pricingFaqs} />
-      </div>
+      <section className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[0.55fr_1fr] lg:px-8"><div><p className="text-xs text-primary">BEFORE YOU SHIP</p><h2 className="mt-2 text-3xl font-semibold">Replace every claim with evidence from your product.</h2><p className="mt-4 text-sm leading-7 text-muted-foreground">Plan names, limits, support promises and checkout behavior are intentionally kept in local sample data so you can audit them before launch.</p>{appConfig.repositoryUrl && <a href={appConfig.repositoryUrl} target="_blank" rel="noreferrer" className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-primary"><Code2 className="h-4 w-4" />Inspect the source</a>}</div><Accordion items={faqs} /></section>
     </div>
   )
 }

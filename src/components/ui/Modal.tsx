@@ -1,4 +1,4 @@
-﻿import * as React from "react"
+import * as React from "react"
 import { X } from "lucide-react"
 import { cn } from "../../lib/utils"
 
@@ -21,19 +21,20 @@ export function Modal({
   className,
   maxWidth = "md",
 }: ModalProps) {
+  const dialogRef = React.useRef<HTMLDialogElement>(null)
+  const titleId = React.useId()
+  const descriptionId = React.useId()
   React.useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose()
-    }
-    if (isOpen) {
-      document.body.style.overflow = "hidden"
-      window.addEventListener("keydown", handleKeyDown)
-    }
+    if (!isOpen) return
+    const dialog = dialogRef.current
+    const previousOverflow = document.body.style.overflow
+    dialog?.showModal()
+    document.body.style.overflow = "hidden"
     return () => {
-      document.body.style.overflow = "unset"
-      window.removeEventListener("keydown", handleKeyDown)
+      dialog?.close()
+      document.body.style.overflow = previousOverflow
     }
-  }, [isOpen, onClose])
+  }, [isOpen])
 
   if (!isOpen) return null
 
@@ -45,24 +46,31 @@ export function Modal({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6">
-      <div
-        className="fixed inset-0 bg-black/60 backdrop-blur-xs transition-opacity animate-in fade-in"
-        onClick={onClose}
-      />
-      <div
+    <dialog
+        ref={dialogRef}
+        aria-labelledby={title ? titleId : undefined}
+        aria-label={title ? undefined : "Dialog"}
+        aria-describedby={description ? descriptionId : undefined}
+        onCancel={(event) => { event.preventDefault(); onClose() }}
+        onClick={(event) => {
+          if (event.target !== event.currentTarget) return
+          const bounds = event.currentTarget.getBoundingClientRect()
+          if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) onClose()
+        }}
         className={cn(
-          "relative w-full rounded-xl border border-border bg-card p-6 shadow-xl transition-all z-10 animate-in zoom-in-95",
+          "fixed inset-0 m-auto w-[calc(100%-2rem)] max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-xl border border-border bg-card p-6 text-foreground shadow-xl backdrop:bg-black/60 backdrop:backdrop-blur-xs",
           maxWidths[maxWidth],
           className
         )}
       >
         <div className="flex items-start justify-between gap-4 mb-4">
           <div>
-            {title && <h3 className="text-lg font-semibold text-foreground">{title}</h3>}
-            {description && <p className="text-xs text-muted-foreground mt-1">{description}</p>}
+            {title && <h3 id={titleId} className="text-lg font-semibold text-foreground">{title}</h3>}
+            {description && <p id={descriptionId} className="text-xs text-muted-foreground mt-1">{description}</p>}
           </div>
           <button
+            type="button"
+            aria-label="Close dialog"
             onClick={onClose}
             className="rounded-lg p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
           >
@@ -70,7 +78,6 @@ export function Modal({
           </button>
         </div>
         {children}
-      </div>
-    </div>
+    </dialog>
   )
 }
