@@ -1,9 +1,9 @@
-import { appConfig } from "../lib/config"
+import { ThemeToggle } from "@/components/navigation/ThemeToggle"
+import { Button } from "@/components/ui/Button"
+import { appConfig } from "@/lib/config"
+import { ArrowRight,Code2,Menu,X,Zap } from "lucide-react"
 import React from "react"
-import { Link, Outlet } from "react-router-dom"
-import { Zap, Code2, ArrowRight, Menu, X } from "lucide-react"
-import { ThemeToggle } from "../components/common/ThemeToggle"
-import { Button } from "../components/ui/Button"
+import { Link,Outlet } from "react-router-dom"
 
 export function PublicLayout() {
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false)

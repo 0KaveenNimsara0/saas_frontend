@@ -1,6 +1,6 @@
-﻿import * as React from "react"
-import { AlertCircle, CheckCircle2, Info, AlertTriangle, X } from "lucide-react"
-import { cn } from "../../lib/utils"
+﻿import { cn } from "@/lib/utils"
+import { AlertCircle,AlertTriangle,CheckCircle2,Info,X } from "lucide-react"
+import * as React from "react"
 
 export interface AlertProps extends React.HTMLAttributes<HTMLDivElement> {
   variant?: "info" | "success" | "warning" | "destructive"

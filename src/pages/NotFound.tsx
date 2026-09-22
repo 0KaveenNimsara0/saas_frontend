@@ -1,8 +1,7 @@
-import { appConfig } from "../lib/config"
-import React from "react"
+import { Button } from "@/components/ui/Button"
+import { appConfig } from "@/lib/config"
+import { AlertTriangle,ArrowLeft,Home } from "lucide-react"
 import { Link } from "react-router-dom"
-import { AlertTriangle, Home, ArrowLeft } from "lucide-react"
-import { Button } from "../components/ui/Button"
 
 export function NotFound() {
   return (

@@ -63,25 +63,28 @@ The production build is written to `dist/`.
 
 ```text
 src/
-├── components/     Reusable UI, layout, chart, and common components
-├── context/        Auth, notification, and theme demo state
-├── data/           Mock datasets used by the example screens
+├── app/            Application entry, providers, and routes
+├── components/     Shared UI primitives, navigation, and charts
+├── features/       Dashboard features with local components, state, and types
 ├── layouts/        Public and dashboard shells
-├── pages/          Route-level example screens
-├── routes/         Application routes
-├── types/          Shared TypeScript types
-└── lib/            Formatting and class-name utilities
+├── mocks/          Demo datasets grouped by domain
+├── pages/          Marketing pages and the not-found screen
+└── lib/            Public configuration and shared utilities
 ```
 
 ## Using this starter in a real product
 
-1. Replace the records in `src/data/mockData.ts` with API or server-state hooks.
+1. Customize the domain datasets in `src/mocks/` and their consumers in `src/features/`.
 2. Replace the demo auth context with your authentication provider.
 3. Remove example routes you do not need.
 4. Update brand tokens in `src/index.css` and repository metadata in `.env`.
 5. Add tests, monitoring, authorization, and security controls appropriate to your deployment.
 
 The UI does not claim backend behavior, compliance, uptime, or production security guarantees.
+
+This repository contains frontend code only. There are no backend services or API stubs. Project list and detail routes share in-memory state through `features/projects/ProjectsContext.tsx`; navigation preserves newly created projects, while refreshing resets the demo. Unknown project IDs show a not-found state.
+
+Keep feature-specific components, hooks, and types beside their feature. Move a component into `components/ui/` only when it is useful across features. Shared imports use the `@/` source alias; local feature imports may be relative. Settings panels live in `features/settings/components/`, and auth routes share `features/auth/components/AuthLayout.tsx`.
 
 ## Contributing and security
 

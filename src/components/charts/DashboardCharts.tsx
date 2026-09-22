@@ -1,21 +1,20 @@
-﻿import React, { useState } from "react"
+﻿import { formatCurrency } from "@/lib/utils"
+import { mockRevenueData,mockTrafficSources } from "@/mocks/analytics"
+import { useState } from "react"
 import {
-  AreaChart,
-  Area,
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  ResponsiveContainer,
-  PieChart,
-  Pie,
-  Cell,
-  Legend
+Area,
+AreaChart,
+Bar,
+BarChart,
+CartesianGrid,
+Cell,
+Pie,
+PieChart,
+ResponsiveContainer,
+Tooltip,
+XAxis,
+YAxis
 } from "recharts"
-import { mockRevenueData, mockTrafficSources } from "../../data/mockData"
-import { formatCurrency } from "../../lib/utils"
 
 export function RevenueChart() {
   const [metric, setMetric] = useState<"revenue" | "users">("revenue")

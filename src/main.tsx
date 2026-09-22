@@ -1,8 +1,8 @@
+import App from '@/app/App'
+import { appConfig } from '@/lib/config'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
-import App from './App'
-import { appConfig } from './lib/config'
 
 document.title = `${appConfig.title} — React dashboard starter`
 

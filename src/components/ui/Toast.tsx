@@ -1,6 +1,6 @@
-﻿import React, { createContext, useContext, useState } from "react"
-import { CheckCircle2, AlertCircle, Info, X } from "lucide-react"
-import { cn } from "../../lib/utils"
+﻿import { cn } from "@/lib/utils"
+import { AlertCircle,CheckCircle2,Info,X } from "lucide-react"
+import React,{ createContext,useContext,useState } from "react"
 
 export interface ToastItem {
   id: string
