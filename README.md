@@ -1,123 +1,92 @@
-﻿# Nexora UI
+# Nexora UI
 
-> **Build beautiful products, faster.**  
-> A production-ready, open-source SaaS frontend foundation and design ecosystem for startups, AI applications, dashboards, and developer platforms.
+Nexora UI is an open-source React dashboard starter. It provides connected example screens, reusable UI primitives, responsive navigation, charts, theme controls, and realistic mock states without requiring a backend.
 
----
+> This repository is a frontend demo and starter kit—not a hosted SaaS service. Revenue, users, projects, integrations, AI responses, pricing, and security states shown in the app are sample data.
 
-## 🌟 Key Features
+## What is included
 
-* **Complete Application Flows:**
-  * **Landing Page:** 12 structured marketing sections including live interactive dashboard preview, performance statistics, and feature highlights.
-  * **Dashboard Overview:** Metric KPI cards with sparkline trends, MRR vs ARR area charts, user acquisition bar charts, real-time audit feeds, and recent transactions.
-  * **Analytics & Telemetry:** In-depth conversion funnels, edge p95 latency monitors, traffic attribution pie charts, device fleets, and CSV export.
-  * **Projects & Workspaces:** Kanban task boards, sprint progress trackers, team member avatars, priority filters, and project creation modals.
-  * **Team & User Management:** Granular role-based privileges (Owner, Admin, Member, Viewer), 2FA status indicators, audit logs, and invitation dialogs.
-  * **AI Copilot Workspace:** Multi-model playground (GPT-4o, Claude 3.5 Sonnet, Llama 3.3, Nexora Neural), token metering, streaming simulated response, and code block formatting.
-  * **Pricing & Plans:** Monthly/annual toggle with dynamic 20% discount calculations, comprehensive feature matrix table, and tier cards.
-  * **Settings Suite:** Profile, account locale, 2FA security controls, notification dispatch toggles, active sessions, billing history, and API secret keys.
-  * **UI Component Showcase:** Live interactive documentation for Buttons, Inputs, Avatars, Badges, Modals, Dropdowns, Tables, Progress, Toasts, Skeletons, and Empty States.
-  * **Authentication Suite:** `/login`, `/register`, `/forgot-password`, validation states, and mock handlers.
-  * **Global Command Palette (`Ctrl + K`):** Instant keyboard-driven navigation across all routes and settings.
+- Dashboard and analytics screens with Recharts examples
+- Project, team, and user-management flows
+- A simulated AI workspace (no model API calls)
+- Pricing, authentication, settings, and error pages
+- Reusable buttons, inputs, cards, tables, modals, alerts, tabs, and feedback states
+- Light, dark, and configurable accent themes
+- Responsive desktop sidebar and mobile navigation
+- Command palette navigation with `Ctrl/Cmd + K`
 
-* **Design System & Aesthetics:**
-  * **Theme Tokens:** Full Light Mode, Dark Mode, and System Preference support powered by HSL CSS design variables.
-  * **Dynamic Accent Presets:** Switch between Blue, Purple, Emerald, and Violet accents at runtime.
-  * **Responsive Layouts:** Desktop collapsible sidebar, mobile slide-out drawer, and responsive data tables.
-  * **Strict TypeScript & React 19:** Clean code architecture, modular components, and zero lorem ipsum.
+## Stack
 
----
+- React 19 and TypeScript
+- Vite 8
+- Tailwind CSS 4
+- React Router 7
+- Recharts, Lucide React, and Framer Motion
 
-## 🚀 Tech Stack
+## Run locally
 
-* **Core:** [React 19](https://react.dev/), [TypeScript](https://www.typescriptlang.org/), [Vite](https://vitejs.dev/)
-* **Styling:** [Tailwind CSS](https://tailwindcss.com/)
-* **Icons:** [Lucide React](https://lucide.dev/)
-* **Charts:** [Recharts](https://recharts.org/)
-* **Routing:** [React Router 7](https://reactrouter.com/)
-* **Utilities:** `clsx`, `tailwind-merge`
-
----
-
-## 🛠️ Getting Started
-
-### Prerequisites
-
-* Node.js 18+
-* npm, pnpm, or yarn
-
-### Installation
+Requirements: Node.js 20.19 or newer and npm.
 
 ```bash
-# Clone the repository
 git clone https://github.com/your-username/nexora-ui.git
 cd nexora-ui
-
-# Install dependencies
 npm install
-
-# Start development server
+cp .env.example .env
 npm run dev
 ```
 
-### Production Build
+On Windows PowerShell, use `Copy-Item .env.example .env` instead of `cp`.
+
+## Configuration
+
+All variables are optional for the demo:
+
+```env
+VITE_APP_TITLE="Nexora UI"
+VITE_APP_VERSION="1.0.0"
+VITE_REPOSITORY_URL="https://github.com/your-username/nexora-ui"
+VITE_API_BASE_URL=""
+```
+
+Set `VITE_REPOSITORY_URL` after publishing. GitHub links stay hidden while it is empty, so the demo does not send visitors to a placeholder repository.
+
+## Quality checks
 
 ```bash
+npm run lint
 npm run build
-npm run preview
 ```
 
----
+The production build is written to `dist/`.
 
-## 📁 Project Architecture
+## Project structure
 
-```
+```text
 src/
-├── assets/             # Brand logos, icons, and media
-├── components/
-│   ├── charts/         # Recharts wrappers (Revenue, UserGrowth, TrafficSources)
-│   ├── common/         # ThemeToggle, CommandPalette, NotificationsPopover
-│   ├── layout/         # Sidebar, Navbar, Mobile Drawer, Breadcrumbs
-│   └── ui/             # Reusable primitives (Button, Input, Card, Badge, Modal, etc.)
-├── context/            # ThemeContext, NotificationContext, AuthContext
-├── data/               # Realistic mock datasets (users, projects, telemetry, kpis)
-├── hooks/              # Custom utilities
-├── layouts/            # DashboardLayout, PublicLayout
-├── lib/                # cn(), formatCurrency(), formatNumber()
-├── pages/              # Landing, Dashboard, Analytics, Projects, Users, AI, Pricing, Settings, Showcase, Auth
-├── routes/             # AppRoutes definition
-├── types/              # Comprehensive TypeScript interfaces
-├── App.tsx             # Root provider setup
-└── main.tsx            # Vite entrypoint
+├── components/     Reusable UI, layout, chart, and common components
+├── context/        Auth, notification, and theme demo state
+├── data/           Mock datasets used by the example screens
+├── layouts/        Public and dashboard shells
+├── pages/          Route-level example screens
+├── routes/         Application routes
+├── types/          Shared TypeScript types
+└── lib/            Formatting and class-name utilities
 ```
 
----
+## Using this starter in a real product
 
-## 🎨 Theme & Accent Customization
+1. Replace the records in `src/data/mockData.ts` with API or server-state hooks.
+2. Replace the demo auth context with your authentication provider.
+3. Remove example routes you do not need.
+4. Update brand tokens in `src/index.css` and repository metadata in `.env`.
+5. Add tests, monitoring, authorization, and security controls appropriate to your deployment.
 
-Nexora UI uses CSS variables in `src/index.css`. You can customize the brand palette directly:
+The UI does not claim backend behavior, compliance, uptime, or production security guarantees.
 
-```css
-:root {
-  --primary: 221 83% 53%; /* Your custom brand color */
-  --radius: 0.625rem;
-}
-```
+## Contributing and security
 
-Dynamic accents can be applied using the `data-accent` attribute on the root HTML element or through the integrated Theme Switcher in the top navigation.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the development workflow. Please report potential vulnerabilities using the private process described in [SECURITY.md](SECURITY.md), not a public issue.
 
----
+## License
 
-## 🤝 Contributing
-
-Contributions are welcome! Please read our [CONTRIBUTING.md](CONTRIBUTING.md) to learn about our development process, code style, and how to propose changes.
-
----
-
-## 📄 License
-
-This project is licensed under the [MIT License](LICENSE).
-
----
-
-> If Nexora UI helps you build your next project, consider giving the repository a ⭐!
+[MIT](LICENSE) © Nexora UI contributors.

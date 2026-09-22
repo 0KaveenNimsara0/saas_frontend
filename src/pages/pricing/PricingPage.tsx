@@ -49,14 +49,12 @@ export function PricingPage() {
     <div className="py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-16">
       {/* Title & Tagline */}
       <div className="text-center max-w-3xl mx-auto space-y-4">
-        <Badge variant="purple" className="px-3 py-1 text-xs">
-          Transparent, Developer-First Pricing
-        </Badge>
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">Pricing page example</p>
         <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-foreground">
-          Predictable pricing that scales with your growth
+          A complete pricing layout, ready to customize
         </h1>
         <p className="text-sm sm:text-base text-muted-foreground">
-          Deploy production SaaS applications faster with zero vendor lock-in.
+          These plans and checkout actions are sample content. Nexora UI itself is free under the MIT license.
         </p>
 
         {/* Monthly / Annual Toggle */}

@@ -1,13 +1,19 @@
 {
-  "name": "saas-temp",
+  "name": "nexora-ui",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
+  "description": "An open-source React dashboard starter with reusable SaaS screens and UI components.",
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "check": "npm run lint && npm run build",
     "lint": "oxlint",
     "preview": "vite preview"
+  },
+  "engines": {
+    "node": ">=20.19.0"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.3",

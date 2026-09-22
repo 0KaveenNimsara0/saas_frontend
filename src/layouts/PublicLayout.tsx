@@ -6,6 +6,7 @@ import { Button } from "../components/ui/Button"
 
 export function PublicLayout() {
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false)
+  const repositoryUrl = import.meta.env.VITE_REPOSITORY_URL as string | undefined
 
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground antialiased selection:bg-primary/20">
@@ -41,15 +42,17 @@ export function PublicLayout() {
           {/* Right Action Buttons */}
           <div className="hidden md:flex items-center gap-3">
             <ThemeToggle />
-            <a
-              href="https://github.com"
-              target="_blank"
-              rel="noreferrer"
-              className="flex h-9 w-9 items-center justify-center rounded-lg border border-border text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
-              title="GitHub Star"
-            >
-              <Code2 className="h-4 w-4" />
-            </a>
+            {repositoryUrl && (
+              <a
+                href={repositoryUrl}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="View the source code on GitHub"
+                className="flex h-9 w-9 items-center justify-center rounded-lg border border-border text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
+              >
+                <Code2 className="h-4 w-4" />
+              </a>
+            )}
             <Link to="/login">
               <Button variant="ghost" size="sm">Sign In</Button>
             </Link>
@@ -66,6 +69,8 @@ export function PublicLayout() {
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+              aria-expanded={mobileMenuOpen}
               className="p-2 rounded-lg text-muted-foreground hover:bg-muted"
             >
               {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -133,7 +138,7 @@ export function PublicLayout() {
                 <span className="font-bold text-sm">Nexora UI</span>
               </div>
               <p className="text-xs text-muted-foreground leading-relaxed mb-4">
-                The open-source, production-ready frontend template designed for high-velocity SaaS, AI tools, and enterprise dashboards.
+                An open-source React starter with practical dashboard screens, reusable components, and realistic demo states.
               </p>
               <span className="text-[11px] text-muted-foreground">MIT Licensed. Free for commercial use.</span>
             </div>
@@ -153,25 +158,24 @@ export function PublicLayout() {
               <h4 className="font-semibold text-xs text-foreground uppercase tracking-wider mb-3">Resources</h4>
               <ul className="space-y-2 text-xs text-muted-foreground">
                 <li><Link to="/components" className="hover:text-primary">Documentation</Link></li>
-                <li><a href="https://github.com" target="_blank" rel="noreferrer" className="hover:text-primary">GitHub Repository</a></li>
-                <li><Link to="/pricing" className="hover:text-primary">Changelog</Link></li>
-                <li><Link to="/login" className="hover:text-primary">Community Discord</Link></li>
+                {repositoryUrl && <li><a href={repositoryUrl} target="_blank" rel="noreferrer" className="hover:text-primary">GitHub Repository</a></li>}
+                <li><span>Setup guide in README</span></li>
               </ul>
             </div>
 
             <div>
-              <h4 className="font-semibold text-xs text-foreground uppercase tracking-wider mb-3">Legal & Security</h4>
+              <h4 className="font-semibold text-xs text-foreground uppercase tracking-wider mb-3">Project</h4>
               <ul className="space-y-2 text-xs text-muted-foreground">
-                <li><span className="cursor-pointer hover:text-primary">Privacy Policy</span></li>
-                <li><span className="cursor-pointer hover:text-primary">Terms of Service</span></li>
-                <li><span className="cursor-pointer hover:text-primary">Security Audit</span></li>
-                <li><span className="cursor-pointer hover:text-primary">Cookie Preferences</span></li>
+                <li>MIT licensed</li>
+                <li>Frontend-only demo</li>
+                <li>Mock data included</li>
+                <li>No account required</li>
               </ul>
             </div>
           </div>
 
           <div className="border-t border-border/60 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground">
-            <p>© 2026 Nexora UI Ecosystem. Crafted for ambitious engineers.</p>
+            <p>© 2026 Nexora UI contributors.</p>
             <p className="flex items-center gap-1">
               Made with React 19, TypeScript & Tailwind CSS.
             </p>

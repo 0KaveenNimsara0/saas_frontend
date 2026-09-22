@@ -1,6 +1,6 @@
 ﻿# Contributing to Nexora UI
 
-Thank you for your interest in contributing to Nexora UI! We are dedicated to creating a world-class, production-ready SaaS starter for developers and startups.
+Thank you for contributing to Nexora UI. The project aims to be a practical, understandable React dashboard starter with honest demo states and reusable components.
 
 ## Development Workflow
 
@@ -15,8 +15,11 @@ Thank you for your interest in contributing to Nexora UI! We are dedicated to cr
    ```
 4. Verify types and production bundling before creating a pull request:
    ```bash
+   npm run lint
    npm run build
    ```
+
+Keep pull requests focused, describe the user-facing change, and include screenshots for visual changes.
 
 ## Code Guidelines
 

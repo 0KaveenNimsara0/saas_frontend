@@ -27,7 +27,7 @@ export function AIWorkspacePage() {
     {
       id: "m-1",
       sender: "assistant",
-      content: "Hello Alexander! I'm your Nexora Neural Copilot. How can I assist with your SaaS architecture, schema migrations, or edge deployments today?",
+      content: "Hi Alexander! This is a simulated assistant workspace. Try a prompt to preview conversation, loading, copy, and token-usage states.",
       timestamp: "10:30 AM",
       model: "Nexora Neural 4 Omni",
     },
@@ -62,7 +62,7 @@ export function AIWorkspacePage() {
     setTimeout(() => {
       let aiResponseText = ""
       if (text.toLowerCase().includes("stripe")) {
-        aiResponseText = `Here is the production-grade Stripe webhook handler with signature verification and idempotency protection:
+        aiResponseText = `Here is an illustrative Stripe webhook handler. Review it against the current Stripe documentation and your security requirements before using it:
 
 \`\`\`typescript
 import { NextRequest, NextResponse } from "next/server";
@@ -86,7 +86,7 @@ export async function POST(req: NextRequest) {
 }
 \`\`\``
       } else {
-        aiResponseText = `I have analyzed your query based on our ${selectedModel.name} pipeline. All benchmarks show nominal execution with 99.98% reliability. Let me know if you would like me to generate test suites or deployment manifests for this setup.`
+        aiResponseText = `This is a simulated response from the ${selectedModel.name} demo. Connect this interface to your preferred model API to return real results, usage data, and errors.`
       }
 
       const aiMsg: AIMessage = {
@@ -119,7 +119,7 @@ export async function POST(req: NextRequest) {
             <Sparkles className="h-6 w-6 text-primary" /> AI Workspace & Copilot
           </h1>
           <p className="text-xs text-muted-foreground mt-1">
-            Low-latency multi-model playground, reasoning engine, and token consumption analytics.
+            Frontend-only playground for previewing model selection, messages, loading, and token usage states.
           </p>
         </div>
 

@@ -23,6 +23,7 @@ import { RevenueChart } from "../../components/charts/DashboardCharts"
 import { mockPricingPlans } from "../../data/mockData"
 
 export function LandingPage() {
+  const repositoryUrl = import.meta.env.VITE_REPOSITORY_URL as string | undefined
   const landingFaqs = [
     {
       id: "lf-1",
@@ -56,17 +57,16 @@ export function LandingPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           {/* Hero Left Content */}
           <div className="lg:col-span-6 space-y-6 text-left">
-            <div className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
-              <Sparkles className="h-3.5 w-3.5" />
-              <span>Open-source frontend foundation</span>
-            </div>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">
+              Open source · React 19
+            </p>
 
             <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-foreground leading-[1.1]">
-              Build beautiful products, <span className="text-primary">faster.</span>
+              A practical starting point for your <span className="text-primary">next dashboard.</span>
             </h1>
 
             <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
-              A modern, production-ready frontend foundation for SaaS products, startups, AI applications, and developer tools.
+              Explore complete React screens, reusable components, responsive layouts, and realistic demo states.
             </p>
 
             {/* CTA Buttons */}
@@ -92,11 +92,11 @@ export function LandingPage() {
               </div>
               <div className="flex items-center gap-1.5">
                 <Star className="h-4 w-4 text-amber-500 fill-amber-500" />
-                <span>Star on GitHub</span>
+                <span>React + TypeScript</span>
               </div>
               <div className="flex items-center gap-1.5">
                 <Shield className="h-4 w-4 text-emerald-500" />
-                <span>Enterprise Ready</span>
+                <span>Responsive by default</span>
               </div>
             </div>
           </div>
@@ -110,9 +110,9 @@ export function LandingPage() {
                   <span className="h-3 w-3 rounded-full bg-amber-500/60" />
                   <span className="h-3 w-3 rounded-full bg-emerald-500/60" />
                 </div>
-                <Badge variant="purple" className="text-[10px]">
-                  Live Preview • Nexora OS
-                </Badge>
+                <span className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
+                  Demo data · Revenue overview
+                </span>
               </div>
 
               <div className="mt-4 space-y-4">
@@ -142,7 +142,7 @@ export function LandingPage() {
       {/* 2. TRUSTED BY / ECOSYSTEM LOGOS */}
       <section className="px-4 max-w-7xl mx-auto text-center border-y border-border/60 py-10">
         <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground mb-6">
-          Architected for modern cloud infrastructure & tools
+          Built with a small, familiar frontend stack
         </p>
         <div className="flex flex-wrap items-center justify-center gap-8 sm:gap-16 opacity-75 grayscale hover:grayscale-0 transition-all">
           <span className="font-bold text-lg text-foreground">React 19</span>
@@ -157,12 +157,12 @@ export function LandingPage() {
       {/* 3. CORE FEATURES GRID */}
       <section id="features" className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-12">
         <div className="text-center max-w-3xl mx-auto space-y-3">
-          <Badge variant="default" className="text-xs">Engineered for Velocity</Badge>
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">Included in the starter</p>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-foreground tracking-tight">
-            Everything you need to ship world-class SaaS
+            Useful screens, without the blank-canvas work
           </h2>
           <p className="text-sm text-muted-foreground">
-            Save hundreds of hours configuring themes, auth screens, data charts, and responsive sidebars.
+            Use the examples as-is, replace the mock data, or lift individual components into an existing product.
           </p>
         </div>
 
@@ -173,7 +173,7 @@ export function LandingPage() {
             </div>
             <h3 className="font-bold text-base text-foreground">AI-Ready Interface</h3>
             <p className="text-xs text-muted-foreground leading-relaxed">
-              Complete AI prompt copilot playground with model selectors, token telemetry, and simulated streaming.
+              A clearly labeled demo workspace with model selection, token usage, and simulated streaming states.
             </p>
           </Card>
 
@@ -193,7 +193,7 @@ export function LandingPage() {
             </div>
             <h3 className="font-bold text-base text-foreground">Telemetry & Analytics</h3>
             <p className="text-xs text-muted-foreground leading-relaxed">
-              High-resolution Recharts implementations for revenue trajectories, traffic funnels, and geographic breakdown.
+              Recharts examples for revenue trends, acquisition, traffic sources, and geographic breakdowns.
             </p>
           </Card>
         </div>
@@ -203,20 +203,20 @@ export function LandingPage() {
       <section className="bg-card/40 border-y border-border py-14">
         <div className="max-w-7xl mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
           <div>
-            <div className="text-3xl sm:text-4xl font-extrabold text-foreground">100%</div>
-            <div className="text-xs text-muted-foreground mt-1">Open Source & MIT</div>
+            <div className="text-3xl sm:text-4xl font-extrabold text-foreground">MIT</div>
+            <div className="text-xs text-muted-foreground mt-1">Open-source license</div>
           </div>
           <div>
             <div className="text-3xl sm:text-4xl font-extrabold text-foreground">30+</div>
-            <div className="text-xs text-muted-foreground mt-1">Production UI Components</div>
+            <div className="text-xs text-muted-foreground mt-1">Reusable UI components</div>
           </div>
           <div>
-            <div className="text-3xl sm:text-4xl font-extrabold text-foreground">0 ms</div>
-            <div className="text-xs text-muted-foreground mt-1">Backend Setup Time</div>
+            <div className="text-3xl sm:text-4xl font-extrabold text-foreground">3</div>
+            <div className="text-xs text-muted-foreground mt-1">Responsive breakpoints</div>
           </div>
           <div>
-            <div className="text-3xl sm:text-4xl font-extrabold text-foreground">99.9%</div>
-            <div className="text-xs text-muted-foreground mt-1">Accessibility Compliance</div>
+            <div className="text-3xl sm:text-4xl font-extrabold text-foreground">0</div>
+            <div className="text-xs text-muted-foreground mt-1">Backend dependencies</div>
           </div>
         </div>
       </section>
@@ -225,8 +225,8 @@ export function LandingPage() {
       <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
-            <Badge variant="purple" className="mb-2">Pricing Preview</Badge>
-            <h2 className="text-2xl sm:text-3xl font-bold text-foreground">Ready to scale your next startup?</h2>
+            <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-primary">Example screen</p>
+            <h2 className="text-2xl sm:text-3xl font-bold text-foreground">A complete pricing flow to customize</h2>
           </div>
           <Link to="/pricing">
             <Button variant="outline" size="sm" className="gap-1.5">
@@ -269,10 +269,10 @@ export function LandingPage() {
       <section className="px-4 max-w-5xl mx-auto">
         <div className="rounded-3xl bg-linear-to-r from-primary/20 via-card to-primary/10 border border-primary/30 p-8 sm:p-14 text-center space-y-6 relative overflow-hidden shadow-2xl">
           <h2 className="text-3xl sm:text-5xl font-extrabold text-foreground tracking-tight">
-            Stop redesigning dashboards from scratch.
+            Start with the parts you need.
           </h2>
           <p className="text-xs sm:text-sm text-muted-foreground max-w-xl mx-auto leading-relaxed">
-            Clone Nexora UI, configure your theme variables, and launch your next high-growth product today.
+            Browse the live demo, copy a component, and connect it to your own API when you are ready.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
             <Link to="/dashboard">
@@ -280,11 +280,13 @@ export function LandingPage() {
                 Launch Live App <ArrowRight className="h-4 w-4" />
               </Button>
             </Link>
-            <a href="https://github.com" target="_blank" rel="noreferrer">
-              <Button variant="outline" size="lg" className="gap-2">
-                <Code2 className="h-4 w-4" /> View GitHub Repo
-              </Button>
-            </a>
+            {repositoryUrl && (
+              <a href={repositoryUrl} target="_blank" rel="noreferrer">
+                <Button variant="outline" size="lg" className="gap-2">
+                  <Code2 className="h-4 w-4" /> View source
+                </Button>
+              </a>
+            )}
           </div>
         </div>
       </section>

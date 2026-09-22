@@ -1,7 +1,6 @@
 ﻿import React, { useState } from "react"
 import {
   Layers,
-  Sparkles,
   CheckCircle2,
   AlertCircle,
   Clock,
@@ -38,6 +37,7 @@ import { Checkbox, Accordion } from "../../components/ui/MiscComponents"
 import { useToast } from "../../components/ui/Toast"
 
 export function ComponentsShowcase() {
+  const repositoryUrl = import.meta.env.VITE_REPOSITORY_URL as string | undefined
   const { toast } = useToast()
   const [activeCategory, setActiveCategory] = useState("all")
   const [searchQuery, setSearchQuery] = useState("")
@@ -94,10 +94,7 @@ export function ComponentsShowcase() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="space-y-3 max-w-2xl">
-              <div className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
-                <Sparkles className="h-3.5 w-3.5" />
-                <span>Prism Design System v3.0</span>
-              </div>
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">Component reference</p>
               <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-foreground">
                 UI Component Catalog
               </h1>
@@ -119,14 +116,16 @@ export function ComponentsShowcase() {
                   className="w-full h-10 rounded-xl border border-border bg-background pl-9 pr-4 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary shadow-xs"
                 />
               </div>
-              <a
-                href="https://github.com"
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-border bg-card px-4 text-xs font-medium text-foreground hover:bg-muted transition-colors whitespace-nowrap"
-              >
-                <Code2 className="h-4 w-4" /> GitHub Primitives
-              </a>
+              {repositoryUrl && (
+                <a
+                  href={repositoryUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-border bg-card px-4 text-xs font-medium text-foreground hover:bg-muted transition-colors whitespace-nowrap"
+                >
+                  <Code2 className="h-4 w-4" /> View source
+                </a>
+              )}
             </div>
           </div>
 

@@ -118,7 +118,7 @@ export const mockProjects: Project[] = [
   },
   {
     id: "prj-002",
-    title: "Global Edge EdgeMesh CDN",
+    title: "Global EdgeMesh CDN",
     description: "Distributed edge computation network with dynamic TLS termination and cache orchestration.",
     status: "In Review",
     progress: 92,
@@ -193,8 +193,8 @@ export const mockTransactions: Transaction[] = [
   {
     id: "tx-9941",
     customer: {
-      name: "Stripe Enterprise Tier",
-      email: "billing@acme-cloud.com",
+      name: "Acme Cloud",
+      email: "billing@example.com",
       avatar: "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&auto=format&fit=crop&q=80"
     },
     amount: 1480,
@@ -206,8 +206,8 @@ export const mockTransactions: Transaction[] = [
   {
     id: "tx-9940",
     customer: {
-      name: "Vercel Labs Inc",
-      email: "finance@vercel-labs.io",
+      name: "Northstar Labs",
+      email: "finance@example.com",
       avatar: "https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?w=100&auto=format&fit=crop&q=80"
     },
     amount: 590,

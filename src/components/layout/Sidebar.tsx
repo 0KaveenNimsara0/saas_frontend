@@ -12,13 +12,10 @@ import {
   ChevronLeft,
   ChevronRight,
   ShieldCheck,
-  Zap,
-  BookOpen,
-  DollarSign
+  Zap
 } from "lucide-react"
 import { useAuth } from "../../context/AuthContext"
 import { Avatar } from "../ui/Avatar"
-import { Badge } from "../ui/Badge"
 import { cn } from "../../lib/utils"
 
 export function Sidebar({
@@ -40,9 +37,7 @@ export function Sidebar({
     { label: "Analytics", icon: BarChart3, path: "/analytics" },
     { label: "Projects", icon: FolderKanban, path: "/projects" },
     { label: "Team & Users", icon: Users, path: "/users" },
-    { label: "AI Copilot", icon: Sparkles, path: "/ai", badge: "New" },
-    { label: "Components", icon: BookOpen, path: "/components" },
-    { label: "Pricing", icon: DollarSign, path: "/pricing" },
+    { label: "AI Copilot", icon: Sparkles, path: "/ai" },
   ]
 
   const secondaryNav = [
@@ -61,7 +56,7 @@ export function Sidebar({
             {!isCollapsed && (
               <div className="flex flex-col">
                 <span className="font-bold text-base tracking-tight text-foreground">Nexora UI</span>
-                <span className="text-[10px] text-muted-foreground uppercase font-semibold tracking-wider">Enterprise OS</span>
+                <span className="text-[10px] text-muted-foreground uppercase font-semibold tracking-wider">Demo workspace</span>
               </div>
             )}
           </Link>
@@ -98,11 +93,6 @@ export function Sidebar({
                 <Icon className={cn("h-4 w-4 shrink-0 transition-transform group-hover:scale-105", isActive && "text-primary-foreground")} />
                 {!isCollapsed && (
                   <span className="flex-1 truncate">{item.label}</span>
-                )}
-                {!isCollapsed && item.badge && (
-                  <Badge variant="purple" className="text-[10px] px-1.5 py-0 h-4">
-                    {item.badge}
-                  </Badge>
                 )}
               </Link>
             )
