@@ -5,7 +5,7 @@ import { fileURLToPath, URL } from 'node:url'
 
 // https://vite.dev/config/
 export default defineConfig({
-  base: process.env.VITE_BASE_PATH || (process.env.GITHUB_PAGES ? '/saas_frontend/' : './'),
+  base: process.env.NODE_ENV === 'production' ? '/saas_frontend/' : '/',
   plugins: [
     react(),
     tailwindcss()
