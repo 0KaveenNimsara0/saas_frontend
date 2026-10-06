@@ -14,7 +14,6 @@ export function LandingPage() {
       <section className="border-b border-border">
         <div className="mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[0.88fr_1.12fr] lg:px-8 lg:py-24">
           <div className="flex flex-col justify-center">
-            <div className="mb-8 flex items-center gap-3 text-xs text-muted-foreground"><span className="h-px w-8 bg-primary" /><span>OPEN-SOURCE DASHBOARD STARTER</span></div>
             <h1 className="max-w-xl text-4xl font-semibold leading-[1.08] tracking-[-0.035em] sm:text-6xl">Start with the screens your product already needs.</h1>
             <p className="mt-6 max-w-lg text-base leading-7 text-muted-foreground">{appConfig.title} is a working React frontend for dashboards, internal tools and early SaaS products. Read the code, replace the sample data and shape it around your workflow.</p>
             <div className="mt-8 flex flex-wrap gap-3">
@@ -42,10 +41,18 @@ export function LandingPage() {
       </section>
 
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="grid gap-10 lg:grid-cols-[0.7fr_1.3fr]"><div><p className="text-xs font-medium text-primary">EXPLORE THE WORKSPACE</p><h2 className="mt-3 text-3xl font-semibold tracking-tight">A real starting point, not a screenshot.</h2><p className="mt-4 text-sm leading-7 text-muted-foreground">Every preview below opens a working route with realistic local state. Use the whole shell or lift one piece into your app.</p></div><div className="divide-y divide-border border-y border-border">{quickLinks.map(({to,icon:Icon,label,detail},index) => <Link key={to} to={to} className="group grid grid-cols-[2rem_1fr_auto] items-center gap-4 py-5"><span className="font-mono text-xs text-muted-foreground">0{index+1}</span><span><span className="flex items-center gap-2 font-medium"><Icon className="h-4 w-4 text-primary" />{label}</span><span className="mt-1 block text-xs text-muted-foreground">{detail}</span></span><ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></Link>)}</div></div>
+        <div className="grid gap-10 lg:grid-cols-[0.7fr_1.3fr]">
+          <div>
+          <h2 className="mt-3 text-3xl font-semibold tracking-tight">A real starting point, not a screenshot.</h2>
+          <p className="mt-4 text-sm leading-7 text-muted-foreground">Every preview below opens a working route with realistic local state. Use the whole shell or lift one piece into your app.
+            </p>
+            </div>
+            <div className="divide-y divide-border border-y border-border">{quickLinks.map(({to,icon:Icon,label,detail},index) => <Link key={to} to={to} className="group grid grid-cols-[2rem_1fr_auto] items-center gap-4 py-5"><span className="font-mono text-xs text-muted-foreground">0{index+1}</span><span><span className="flex items-center gap-2 font-medium"><Icon className="h-4 w-4 text-primary" />{label}</span><span className="mt-1 block text-xs text-muted-foreground">{detail}</span></span><ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></Link>)}</div></div>
       </section>
 
-      <section className="border-t border-border bg-muted/25"><div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 py-12 sm:px-6 md:flex-row md:items-center lg:px-8"><div><h2 className="text-2xl font-semibold">Take a look before you clone it.</h2><p className="mt-2 text-sm text-muted-foreground">No sign-up is required. All records and actions are sample data.</p></div><div className="flex gap-3"><Link to="/dashboard" className="inline-flex h-10 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground">Explore demo <ArrowRight className="h-4 w-4" /></Link>{appConfig.repositoryUrl && <a href={appConfig.repositoryUrl} target="_blank" rel="noreferrer" className="inline-flex h-10 items-center gap-2 rounded-lg border border-border px-4 text-sm font-medium"><Code2 className="h-4 w-4" />Source</a>}</div></div></section>
+      <section className="border-t border-border bg-muted/25"><div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 py-12 sm:px-6 md:flex-row md:items-center lg:px-8"><div><h2 className="text-2xl font-semibold">Take a look before you clone it.</h2>
+      <p className="mt-2 text-sm text-muted-foreground">No sign-up is required. All records and actions are sample data.</p></div>
+      <div className="flex gap-3"><Link to="/dashboard" className="inline-flex h-10 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground">Explore demo <ArrowRight className="h-4 w-4" /></Link>{appConfig.repositoryUrl && <a href={appConfig.repositoryUrl} target="_blank" rel="noreferrer" className="inline-flex h-10 items-center gap-2 rounded-lg border border-border px-4 text-sm font-medium"><Code2 className="h-4 w-4" />Source</a>}</div></div></section>
     </div>
   )
 }
