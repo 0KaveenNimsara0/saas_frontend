@@ -1,12 +1,17 @@
+import { Logo } from "@/components/ui/Logo"
 import { appConfig } from "@/lib/config"
-import { ArrowLeft,Check,Zap } from "lucide-react"
+import { ArrowLeft,Check } from "lucide-react"
 import React from "react"
 import { Link } from "react-router-dom"
 
 const authImageUrl = `${import.meta.env.BASE_URL}images/auth-workspace.png`
 
 function Brand() {
-  return <Link to="/" className="inline-flex items-center gap-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"><span className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-sm shadow-primary/25"><Zap className="h-5 w-5" /></span><span className="text-lg font-bold tracking-tight">{appConfig.title}</span></Link>
+  return (
+    <Link to="/" className="inline-flex items-center rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">
+      <Logo size="md" subtitle="Open Source SaaS" />
+    </Link>
+  )
 }
 
 export function AuthLayout({ children, title, description }: { children: React.ReactNode; title: string; description: string }) {

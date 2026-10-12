@@ -1,4 +1,5 @@
 import { Avatar } from "@/components/ui/Avatar"
+import { Logo } from "@/components/ui/Logo"
 import { useAuth } from "@/features/auth/AuthContext"
 import { appConfig } from "@/lib/config"
 import { cn } from "@/lib/utils"
@@ -12,8 +13,7 @@ LayoutDashboard,
 LogOut,
 Sliders,
 Sparkles,
-Users,
-Zap
+Users
 } from "lucide-react"
 import { Link,useLocation } from "react-router-dom"
 
@@ -48,16 +48,8 @@ export function Sidebar({
     <div className="flex h-full min-h-0 flex-col p-3.5">
         {/* Brand Header */}
         <div className="flex shrink-0 items-center justify-between px-2 py-3 mb-4">
-          <Link to="/" className="flex items-center gap-2.5 overflow-hidden">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-md shadow-primary/25">
-              <Zap className="h-5 w-5" />
-            </div>
-            {!isCollapsed && (
-              <div className="flex flex-col">
-                <span className="font-bold text-base tracking-tight text-foreground">{appConfig.title}</span>
-                <span className="text-[10px] text-muted-foreground uppercase font-semibold tracking-wider">Demo workspace</span>
-              </div>
-            )}
+          <Link to="/" className="group flex items-center overflow-hidden">
+            <Logo size="md" showText={!isCollapsed} subtitle="Demo workspace" />
           </Link>
           <button
             type="button"

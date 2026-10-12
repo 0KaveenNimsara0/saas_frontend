@@ -14,13 +14,20 @@ export function LandingPage() {
       <section className="border-b border-border">
         <div className="mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[0.88fr_1.12fr] lg:px-8 lg:py-24">
           <div className="flex flex-col justify-center">
-            <h1 className="max-w-xl text-4xl font-semibold leading-[1.08] tracking-[-0.035em] sm:text-6xl">Start with the screens your product already needs.</h1>
-            <p className="mt-6 max-w-lg text-base leading-7 text-muted-foreground">{appConfig.title} is a working React frontend for dashboards, internal tools and early SaaS products. Read the code, replace the sample data and shape it around your workflow.</p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link to="/dashboard" className="inline-flex h-11 items-center gap-2 rounded-lg bg-primary px-5 text-sm font-medium text-primary-foreground shadow-sm">Open the demo <ArrowRight className="h-4 w-4" /></Link>
-              <Link to="/features" className="inline-flex h-11 items-center gap-2 rounded-lg border border-border px-5 text-sm font-medium hover:bg-muted">See what is included</Link>
+            <div className="mb-4 inline-flex items-center gap-2 self-start rounded-full border border-primary/25 bg-primary/10 px-3.5 py-1 text-xs font-semibold text-primary">
+              <span>Open-Source SaaS Template</span>
             </div>
-            <div className="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-xs text-muted-foreground">{["MIT licensed", "React + TypeScript", "No backend required"].map((item) => <span key={item} className="flex items-center gap-1.5"><Check className="h-3.5 w-3.5 text-primary" />{item}</span>)}</div>
+            <h1 className="max-w-xl text-4xl font-extrabold leading-[1.08] tracking-[-0.035em] sm:text-6xl text-foreground">
+              Build beautiful products, <span className="bg-linear-to-r from-primary via-indigo-500 to-violet-500 bg-clip-text text-transparent">faster.</span>
+            </h1>
+            <p className="mt-6 max-w-lg text-base leading-7 text-muted-foreground">
+              A modern, production-ready frontend foundation for SaaS products, AI applications, dashboards, and developer platforms.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link to="/dashboard" className="inline-flex h-11 items-center gap-2 rounded-lg bg-primary px-5 text-sm font-semibold text-primary-foreground shadow-md shadow-primary/20 hover:opacity-95 transition-opacity">Launch App <ArrowRight className="h-4 w-4" /></Link>
+              <Link to="/features" className="inline-flex h-11 items-center gap-2 rounded-lg border border-border px-5 text-sm font-medium hover:bg-muted transition-colors">Explore Features</Link>
+            </div>
+            <div className="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-xs text-muted-foreground">{["MIT licensed", "React 19 + TypeScript", "Tailwind CSS v4"].map((item) => <span key={item} className="flex items-center gap-1.5"><Check className="h-3.5 w-3.5 text-primary" />{item}</span>)}</div>
           </div>
 
           <div className="relative min-w-0 lg:pl-6">

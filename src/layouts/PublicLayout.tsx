@@ -1,7 +1,8 @@
 import { ThemeToggle } from "@/components/navigation/ThemeToggle"
 import { Button } from "@/components/ui/Button"
+import { Logo } from "@/components/ui/Logo"
 import { appConfig } from "@/lib/config"
-import { ArrowRight,Code2,Menu,X,Zap } from "lucide-react"
+import { ArrowRight,Code2,Menu,X } from "lucide-react"
 import React from "react"
 import { Link,Outlet } from "react-router-dom"
 
@@ -14,14 +15,8 @@ export function PublicLayout() {
       {/* Navigation Header */}
       <header className="sticky top-0 z-40 w-full border-b border-border/80 bg-background/80 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          <Link to="/" className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-md shadow-primary/25">
-              <Zap className="h-5 w-5" />
-            </div>
-            <div className="flex flex-col">
-              <span className="font-bold text-base tracking-tight">{appConfig.title}</span>
-              <span className="text-[10px] text-muted-foreground uppercase font-semibold tracking-wider">Open Source SaaS</span>
-            </div>
+          <Link to="/" className="group flex items-center">
+            <Logo size="md" subtitle="Open Source SaaS" />
           </Link>
 
           {/* Desktop Links */}
@@ -139,11 +134,8 @@ export function PublicLayout() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-12">
             <div>
-              <div className="flex items-center gap-2 mb-3">
-                <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-                  <Zap className="h-4 w-4" />
-                </div>
-                <span className="font-bold text-sm">{appConfig.title}</span>
+              <div className="mb-3">
+                <Logo size="sm" />
               </div>
               <p className="text-xs text-muted-foreground leading-relaxed mb-4">
                 An open-source React starter with practical dashboard screens, reusable components, and realistic demo states.

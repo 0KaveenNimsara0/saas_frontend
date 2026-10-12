@@ -18,7 +18,26 @@ const details = [
 export function FeaturesPage() {
   return (
     <div>
-      <section className="border-b border-border"><div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24"><p className="font-mono text-xs text-primary">WHAT IS IN THE REPOSITORY</p><div className="mt-5 grid gap-8 lg:grid-cols-[1fr_0.65fr]"><h1 className="max-w-3xl text-4xl font-semibold leading-[1.08] tracking-[-0.035em] sm:text-6xl">Enough structure to move quickly. Enough restraint to make it yours.</h1><div className="flex flex-col justify-end"><p className="text-base leading-7 text-muted-foreground">The starter covers the repetitive frontend work around a product dashboard, while leaving authentication, data and business rules in your hands.</p><Link to="/dashboard" className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-primary">Walk through the demo <ArrowRight className="h-4 w-4" /></Link></div></div></div></section>
+      <section className="border-b border-border">
+        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+          <div className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/10 px-3.5 py-1 text-xs font-semibold text-primary">
+            <span>Production-Ready Feature Suite</span>
+          </div>
+          <div className="mt-6 grid gap-8 lg:grid-cols-[1fr_0.65fr]">
+            <h1 className="max-w-3xl text-4xl font-extrabold leading-[1.08] tracking-[-0.035em] sm:text-6xl text-foreground">
+              Built with precision. <span className="bg-linear-to-r from-primary via-indigo-500 to-violet-500 bg-clip-text text-transparent">Engineered to scale.</span>
+            </h1>
+            <div className="flex flex-col justify-end">
+              <p className="text-base leading-7 text-muted-foreground">
+                Nexora UI eliminates hundreds of hours of boilerplate with battle-tested layouts, cohesive design tokens, and modular components ready for production.
+              </p>
+              <Link to="/dashboard" className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline">
+                Explore the live demo <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">{featureGroups.map(({number,eyebrow,title,description,icon:Icon,bullets},index) => <article key={number} className="grid gap-8 border-b border-border py-14 lg:grid-cols-[0.25fr_0.75fr_1fr] lg:py-20"><div className="font-mono text-sm text-muted-foreground">{number} / 03</div><div><div className="flex h-11 w-11 items-center justify-center rounded-xl border border-border bg-card text-primary"><Icon className="h-5 w-5" /></div><p className="mt-6 text-xs font-medium text-primary">{eyebrow}</p><h2 className="mt-2 max-w-md text-2xl font-semibold leading-tight tracking-tight">{title}</h2></div><div className={`lg:pt-16 ${index % 2 ? "lg:pr-12" : ""}`}><p className="max-w-xl text-sm leading-7 text-muted-foreground">{description}</p><ul className="mt-6 grid gap-3 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">{bullets.map((bullet) => <li key={bullet} className="border-l-2 border-primary/40 pl-3 text-xs leading-5">{bullet}</li>)}</ul></div></article>)}</section>
 
