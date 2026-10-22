@@ -14,9 +14,6 @@ export function LandingPage() {
       <section className="border-b border-border">
         <div className="mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[0.88fr_1.12fr] lg:px-8 lg:py-24">
           <div className="flex flex-col justify-center">
-            <div className="mb-4 inline-flex items-center gap-2 self-start rounded-full border border-primary/25 bg-primary/10 px-3.5 py-1 text-xs font-semibold text-primary">
-              <span>Open-Source SaaS Template</span>
-            </div>
             <h1 className="max-w-xl text-4xl font-extrabold leading-[1.08] tracking-[-0.035em] sm:text-6xl text-foreground">
               Build beautiful products, <span className="bg-linear-to-r from-primary via-indigo-500 to-violet-500 bg-clip-text text-transparent">faster.</span>
             </h1>
